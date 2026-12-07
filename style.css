@@ -1,0 +1,79 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #FAF5EA;
+  color: #2A2018;
+}
+
+.font-display { font-family: 'Fraunces', Georgia, serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Ensure hidden views and role-restricted tabs stay hidden */
+.hidden {
+  display: none !important;
+}
+
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid #C8961E;
+  outline-offset: 2px;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Global Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #FAF5EA; }
+::-webkit-scrollbar-thumb { background: #E4D9C4; border-radius: 3px; }
+
+/* ---- Motion ---- */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scaleFadeIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+@keyframes rowFadeIn { from { opacity: 0; } to { opacity: var(--row-opacity, 1); } }
+@keyframes pillPop { 0% { transform: scale(0.85); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+
+.anim-fade-in { animation: fadeIn 0.25s ease-out both; }
+.anim-slide-in { animation: slideFadeIn 0.28s ease-out both; }
+.anim-scale-in { animation: scaleFadeIn 0.22s ease-out both; }
+.anim-row-in { animation: rowFadeIn 0.3s ease-out both; }
+.anim-pop { animation: pillPop 0.3s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #print-slip-area, #print-slip-area * { visibility: visible; }
+  #print-slip-area {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+
+.campus-bg {
+  background-image: linear-gradient(rgba(250, 245, 234, 0.88), rgba(250, 245, 234, 0.96)), url('https://the-post-cdn.sgp1.digitaloceanspaces.com/2020/08/PUP-15.jpg');
+  background-size: 110%;
+  background-position: 28% 40%; 
+  background-repeat: no-repeat; 
+  background-attachment: fixed;    
+}
+
+.sidebar-bg {
+  background-image: linear-gradient(rgba(87, 11, 26, 0.85), rgba(122, 17, 37, 0.95)), url('https://pupcalauan.live/storage/landing/carousel/WSigRn8a2yoMr0emrbYONLPeRntjZIsxKueOF3Hp.jpg');
+  background-size: cover;
+  background-position: 60% 10%;
+  background-repeat: no-repeat;
+}
